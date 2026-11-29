@@ -1,9 +1,9 @@
 
-export const daftarBuku = [
+export const daftarFilm = [
   {
     id: '1',
     judul: 'The Social Network',
-    penulis: 'Aaron Sorkin',
+    sutradara: 'Aaron Sorkin',
     tahun: 2010,
     kategori: 'Drama',
     ikon: 'SN',
@@ -14,7 +14,7 @@ export const daftarBuku = [
   {
     id: '2',
     judul: 'Inception',
-    penulis: 'Christopher Nolan',
+    sutradara: 'Christopher Nolan',
     tahun: 2010,
     kategori: 'Sci-Fi',
     ikon: 'IN',
@@ -25,7 +25,7 @@ export const daftarBuku = [
   {
     id: '3',
     judul: 'Spirited Away',
-    penulis: 'Hayao Miyazaki',
+    sutradara: 'Hayao Miyazaki',
     tahun: 2001,
     kategori: 'Animasi',
     ikon: 'SA',
@@ -36,7 +36,7 @@ export const daftarBuku = [
   {
     id: '4',
     judul: 'Parasite',
-    penulis: 'Bong Joon-ho',
+    sutradara: 'Bong Joon-ho',
     tahun: 2019,
     kategori: 'Thriller',
     ikon: 'PA',
@@ -47,7 +47,7 @@ export const daftarBuku = [
   {
     id: '5',
     judul: 'Interstellar',
-    penulis: 'Jonathan Nolan',
+    sutradara: 'Jonathan Nolan',
     tahun: 2014,
     kategori: 'Sci-Fi',
     ikon: 'IT',
@@ -58,7 +58,7 @@ export const daftarBuku = [
   {
     id: '6',
     judul: 'The Grand Budapest Hotel',
-    penulis: 'Wes Anderson',
+    sutradara: 'Wes Anderson',
     tahun: 2014,
     kategori: 'Komedi',
     ikon: 'GB',

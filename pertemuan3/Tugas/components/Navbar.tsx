@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 
 const daftarLink = [
   { href: '/', label: 'Beranda' },
-  { href: '/buku', label: 'Katalog Film' },
+  { href: '/film', label: 'Katalog Film' },
   { href: '/tentang', label: 'Tentang' },
 ];
 

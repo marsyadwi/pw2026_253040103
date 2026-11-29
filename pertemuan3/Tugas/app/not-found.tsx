@@ -10,7 +10,7 @@ export default function NotFound() {
             <p className="mt-2 text-sm text-[#806777]">
                 Maaf, alamat yang kamu buka tidak tersedia atau film tidak ada di katalog CinePedia.
             </p>
-            <Link href="/buku" className="mt-6 inline-block rounded-full bg-[#9d5c7c] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#814762]">
+            <Link href="/film" className="mt-6 inline-block rounded-full bg-[#9d5c7c] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#814762]">
                 Kembali ke Katalog Film
             </Link>
         </div>

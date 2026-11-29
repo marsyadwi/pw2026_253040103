@@ -1,10 +1,10 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { daftarBuku } from '../data/buku';
+import { daftarFilm } from '../data/film';
 
 export default function HomePage() {
-  const bukuPilihan = daftarBuku.slice(0, 3);
+  const filmPilihan = daftarFilm.slice(0, 3);
 
   return (
     <div className="space-y-10">
@@ -27,7 +27,7 @@ export default function HomePage() {
           Jelajahi film drama, sci-fi, animasi, thriller, dan komedi dalam katalog mini CinePedia.
         </p>
         <div className="relative mt-8 flex flex-wrap gap-3">
-          <Link href="/buku" className="rounded-full bg-[#b85f87] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(184,95,135,.75)] transition hover:-translate-y-0.5 hover:bg-[#9e5073]">
+          <Link href="/film" className="rounded-full bg-[#b85f87] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(184,95,135,.75)] transition hover:-translate-y-0.5 hover:bg-[#9e5073]">
             Jelajahi katalog
           </Link>
           <Link href="/tentang" className="rounded-full border border-[#dcb7c7] bg-white/75 px-6 py-3 text-sm font-bold text-[#7b3f62] shadow-sm transition hover:bg-white">
@@ -42,24 +42,24 @@ export default function HomePage() {
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#b85f87]">✦ Rekomendasi</p>
             <h2 className="mt-1 text-2xl font-black text-[#58354b]">Film Pilihan Minggu Ini</h2>
           </div>
-          <Link href="/buku" className="text-sm font-bold text-[#9d5c7c] hover:text-[#743d5a]">Lihat semua →</Link>
+          <Link href="/film" className="text-sm font-bold text-[#9d5c7c] hover:text-[#743d5a]">Lihat semua →</Link>
         </div>
         <div className="grid gap-5 sm:grid-cols-3">
-          {bukuPilihan.map((buku) => (
-            <Link key={buku.id} href={`/buku/${buku.id}`} className="group overflow-hidden rounded-[1.4rem] border border-[#ead3dc] bg-white transition hover:-translate-y-1 hover:border-[#d9aec0] hover:shadow-[0_18px_40px_-22px_rgba(184,95,135,.48)]">
+          {filmPilihan.map((film) => (
+            <Link key={film.id} href={`/film/${film.id}`} className="group overflow-hidden rounded-[1.4rem] border border-[#ead3dc] bg-white transition hover:-translate-y-1 hover:border-[#d9aec0] hover:shadow-[0_18px_40px_-22px_rgba(184,95,135,.48)]">
               <div className="relative aspect-[2/3] overflow-hidden bg-[#f7e7ed]">
                 <Image
-                  src={buku.poster}
-                  alt={`Poster film ${buku.judul}`}
+                  src={film.poster}
+                  alt={`Poster film ${film.judul}`}
                   fill
                   sizes="(max-width: 640px) 100vw, 33vw"
                   className="object-cover transition duration-300 group-hover:scale-105"
                 />
               </div>
               <div className="p-5">
-                <h3 className="font-bold text-[#58354b] group-hover:text-[#a65d7e]">{buku.judul}</h3>
-                <p className="mt-1 text-xs text-[#967887]">{buku.penulis} · {buku.tahun}</p>
-                <span className="mt-4 inline-block rounded-full bg-pink-50 px-3 py-1 text-xs font-bold text-[#9d5c7c]">{buku.kategori}</span>
+                <h3 className="font-bold text-[#58354b] group-hover:text-[#a65d7e]">{film.judul}</h3>
+                <p className="mt-1 text-xs text-[#967887]">{film.sutradara} · {film.tahun}</p>
+                <span className="mt-4 inline-block rounded-full bg-pink-50 px-3 py-1 text-xs font-bold text-[#9d5c7c]">{film.kategori}</span>
               </div>
             </Link>
           ))}

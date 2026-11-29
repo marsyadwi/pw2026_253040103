@@ -3,11 +3,11 @@
 import { useState } from 'react';
 
 type TombolSimpanProps = {
-  judulBuku: string;
+  judulFilm: string;
 };
 
 export default function TombolSimpan({
-  judulBuku,
+  judulFilm,
 }: TombolSimpanProps) {
   const [tersimpan, setTersimpan] = useState(false);
   const [jumlahPeminat, setJumlahPeminat] = useState(8);
@@ -33,14 +33,14 @@ export default function TombolSimpan({
             : 'border border-pink-200 text-[#7b3f62] hover:bg-pink-50'
         }`}
       >
-        {        tersimpan
+        {tersimpan
           ? '✓ Tersimpan di Daftar Tonton'
           : '+ Simpan ke Daftar Tonton'}
       </button>
 
       <span className="text-sm text-slate-600">
         {jumlahPeminat} pengguna menyimpan{' '}
-        <strong>{judulBuku}</strong>
+        <strong>{judulFilm}</strong>
       </span>
     </div>
   );

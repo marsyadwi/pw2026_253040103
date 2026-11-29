@@ -1,7 +1,7 @@
 
     import type { ReactNode } from 'react';
 
-    export default function BukuLayout({
+    export default function FilmLayout({
     children,
     }: {
     children: ReactNode;
