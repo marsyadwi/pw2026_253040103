@@ -1,0 +1,266 @@
+{
+  "info": {
+    "_postman_id": "4b73e699-5dd6-423f-90c9-75da0d0e35a6",
+    "name": "BeautyCare — CRUD Katalog Skincare",
+    "description": "Uji otomatis seluruh endpoint CRUD, validasi 400, dan kasus ID 404. Jalankan berurutan menggunakan Runner Postman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "createdId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "GET — Daftar produk",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('GET daftar mengembalikan 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Respons berisi daftar produk', function () { var body = pm.response.json(); pm.expect(body.data).to.be.an('array'); pm.expect(body.total).to.eql(body.data.length); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST — Tambah produk",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Dewy Serum\",\n  \"category\": \"Serum\",\n  \"price\": 99000,\n  \"description\": \"Produk sementara untuk menguji alur CRUD Postman.\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('POST produk mengembalikan 201', function () { pm.response.to.have.status(201); });",
+              "pm.test('Produk baru memiliki ID', function () { var body = pm.response.json(); pm.expect(body.data.id).to.be.a('number'); pm.collectionVariables.set('createdId', body.data.id); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET — Detail produk baru",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/{{createdId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('GET detail mengembalikan 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Detail sesuai produk baru', function () { pm.expect(pm.response.json().data.name).to.eql('Postman Dewy Serum'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PATCH — Ubah produk",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 109000,\n  \"description\": \"Harga dan deskripsi telah diperbarui melalui PATCH.\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/products/{{createdId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('PATCH produk mengembalikan 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('PATCH menyimpan harga baru', function () { pm.expect(pm.response.json().data.price).to.eql(109000); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET — Verifikasi hasil PATCH",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/{{createdId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('GET setelah PATCH tetap 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Harga produk sudah diperbarui', function () { pm.expect(pm.response.json().data.price).to.eql(109000); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE — Hapus produk",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/products/{{createdId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('DELETE produk mengembalikan 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET — Detail produk yang telah dihapus",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/{{createdId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('ID yang dihapus mengembalikan 404', function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST — Validasi input tidak lengkap (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"category\": \"Serum\",\n  \"price\": 0\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Input tidak valid mengembalikan 400', function () { pm.response.to.have.status(400); });",
+              "pm.test('API menjelaskan kesalahan input', function () { pm.expect(pm.response.json().message).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PATCH — Validasi harga tidak valid (400)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 0\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/products/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Harga tidak valid mengembalikan 400', function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET — ID tidak ditemukan (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/99999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('ID tidak ditemukan mengembalikan 404', function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PATCH — ID tidak ditemukan (404)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 50000\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/products/99999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('PATCH ID tidak ditemukan mengembalikan 404', function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE — ID tidak ditemukan (404)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/products/99999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('DELETE ID tidak ditemukan mengembalikan 404', function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
